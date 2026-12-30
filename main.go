@@ -7,6 +7,7 @@ import (
 )
 
 func main() {
+	// dev
 	if err := godotenv.Load(); err != nil {
 		panic("error loading .env")
 	}

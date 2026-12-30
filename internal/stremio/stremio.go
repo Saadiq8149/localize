@@ -34,7 +34,7 @@ func metaHandler(w http.ResponseWriter, r *http.Request) {
 func streamHandler(w http.ResponseWriter, r *http.Request) {
 }
 
-// TODO (︶︹︶)
+// TODO FUTURE (︶︹︶)
 // subtitle, addonCatalog, player, library handlers
 
 func StartAddonServer() error {
