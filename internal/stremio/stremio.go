@@ -78,8 +78,38 @@ func (s *StremioServer) catalogHandler(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte(catalog))
 }
 func (s *StremioServer) metaHandler(w http.ResponseWriter, r *http.Request) {
+	addonId := r.PathValue("addonId")
+	if err := s.loadAddon(addonId); err != nil {
+		http.Error(w, "invalid addon id: "+err.Error(), 404)
+		return
+	}
+
+	mediaType := r.PathValue("type")
+	id := r.PathValue("id")
+
+	meta, err := s.jsRuntime.GetAddonMeta(addonId, mediaType, id)
+	if err != nil {
+		http.Error(w, "error fetching meta: "+err.Error(), 500)
+		return
+	}
+	w.Write([]byte(meta))
 }
 func (s *StremioServer) streamHandler(w http.ResponseWriter, r *http.Request) {
+	addonId := r.PathValue("addonId")
+	if err := s.loadAddon(addonId); err != nil {
+		http.Error(w, "invalid addon id: "+err.Error(), 404)
+		return
+	}
+
+	mediaType := r.PathValue("type")
+	id := r.PathValue("id")
+
+	streams, err := s.jsRuntime.GetAddonStreams(addonId, mediaType, id)
+	if err != nil {
+		http.Error(w, "error fetching streams: "+err.Error(), 500)
+		return
+	}
+	w.Write([]byte(streams))
 }
 
 // TODO FUTURE (︶︹︶)

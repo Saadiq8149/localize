@@ -108,3 +108,59 @@ func (rt *JsRuntime) GetAddonCatalog(addonId string, mediaType string, id string
 	}
 	return catalogJson, nil
 }
+
+func (rt *JsRuntime) GetAddonMeta(addonId string, mediaType string, id string) (string, error) {
+	if addonId != rt.currentAddonId || rt.addon == nil {
+		return "", fmt.Errorf("addon not loaded")
+	}
+
+	meta, err := rt.addon.Invoke("meta", mediaType, id)
+	if err != nil {
+		return "", err
+	}
+	defer meta.Free()
+
+	if meta.IsPromise() {
+		resolved, err := meta.Await()
+		if err != nil {
+			return "", err
+		}
+		defer resolved.Free()
+
+		meta = resolved
+	}
+
+	metaJson, err := meta.JSONStringify()
+	if err != nil {
+		return "", err
+	}
+	return metaJson, nil
+}
+
+func (rt *JsRuntime) GetAddonStreams(addonId string, mediaType string, id string) (string, error) {
+	if addonId != rt.currentAddonId || rt.addon == nil {
+		return "", fmt.Errorf("addon not loaded")
+	}
+
+	stream, err := rt.addon.Invoke("stream", mediaType, id)
+	if err != nil {
+		return "", err
+	}
+	defer stream.Free()
+
+	if stream.IsPromise() {
+		resolved, err := stream.Await()
+		if err != nil {
+			return "", err
+		}
+		defer resolved.Free()
+
+		stream = resolved
+	}
+
+	streamJson, err := stream.JSONStringify()
+	if err != nil {
+		return "", err
+	}
+	return streamJson, nil
+}
