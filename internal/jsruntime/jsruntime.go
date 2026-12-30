@@ -81,86 +81,30 @@ func (rt *JsRuntime) GetAddonManifest(addonId string) (string, error) {
 	return manifestJson, nil
 }
 
-func (rt *JsRuntime) GetAddonCatalog(addonId string, mediaType string, id string, extra string) (string, error) {
+func (rt *JsRuntime) CallFunction(addonId string, function string, args ...any) (string, error) {
 	if addonId != rt.currentAddonId || rt.addon == nil {
 		return "", fmt.Errorf("addon not loaded")
 	}
 
-	catalog, err := rt.addon.Invoke("catalog", mediaType, id, extra)
+	result, err := rt.addon.Invoke(function, args...)
 	if err != nil {
 		return "", err
 	}
-	defer catalog.Free()
+	defer result.Free()
 
-	if catalog.IsPromise() {
-		resolved, err := catalog.Await()
+	if result.IsPromise() {
+		resolved, err := result.Await()
 		if err != nil {
 			return "", err
 		}
 		defer resolved.Free()
 
-		catalog = resolved
+		result = resolved
 	}
 
-	catalogJson, err := catalog.JSONStringify()
+	resultJson, err := result.JSONStringify()
 	if err != nil {
 		return "", err
 	}
-	return catalogJson, nil
-}
-
-func (rt *JsRuntime) GetAddonMeta(addonId string, mediaType string, id string) (string, error) {
-	if addonId != rt.currentAddonId || rt.addon == nil {
-		return "", fmt.Errorf("addon not loaded")
-	}
-
-	meta, err := rt.addon.Invoke("meta", mediaType, id)
-	if err != nil {
-		return "", err
-	}
-	defer meta.Free()
-
-	if meta.IsPromise() {
-		resolved, err := meta.Await()
-		if err != nil {
-			return "", err
-		}
-		defer resolved.Free()
-
-		meta = resolved
-	}
-
-	metaJson, err := meta.JSONStringify()
-	if err != nil {
-		return "", err
-	}
-	return metaJson, nil
-}
-
-func (rt *JsRuntime) GetAddonStreams(addonId string, mediaType string, id string) (string, error) {
-	if addonId != rt.currentAddonId || rt.addon == nil {
-		return "", fmt.Errorf("addon not loaded")
-	}
-
-	stream, err := rt.addon.Invoke("stream", mediaType, id)
-	if err != nil {
-		return "", err
-	}
-	defer stream.Free()
-
-	if stream.IsPromise() {
-		resolved, err := stream.Await()
-		if err != nil {
-			return "", err
-		}
-		defer resolved.Free()
-
-		stream = resolved
-	}
-
-	streamJson, err := stream.JSONStringify()
-	if err != nil {
-		return "", err
-	}
-	return streamJson, nil
+	return resultJson, nil
 }

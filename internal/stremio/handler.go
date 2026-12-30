@@ -30,7 +30,7 @@ func (s *StremioServer) catalogHandler(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	extra := r.PathValue("extra")
 
-	catalog, err := s.jsRuntime.GetAddonCatalog(addonId, mediaType, id, extra)
+	catalog, err := s.jsRuntime.CallFunction(addonId, "catalog", mediaType, id, extra)
 	if err != nil {
 		http.Error(w, "error fetching catalog: "+err.Error(), 500)
 		return
@@ -47,7 +47,7 @@ func (s *StremioServer) metaHandler(w http.ResponseWriter, r *http.Request) {
 	mediaType := r.PathValue("type")
 	id := r.PathValue("id")
 
-	meta, err := s.jsRuntime.GetAddonMeta(addonId, mediaType, id)
+	meta, err := s.jsRuntime.CallFunction(addonId, "meta", mediaType, id)
 	if err != nil {
 		http.Error(w, "error fetching meta: "+err.Error(), 500)
 		return
@@ -64,7 +64,7 @@ func (s *StremioServer) streamHandler(w http.ResponseWriter, r *http.Request) {
 	mediaType := r.PathValue("type")
 	id := r.PathValue("id")
 
-	streams, err := s.jsRuntime.GetAddonStreams(addonId, mediaType, id)
+	streams, err := s.jsRuntime.CallFunction(addonId, "stream", mediaType, id)
 	if err != nil {
 		http.Error(w, "error fetching streams: "+err.Error(), 500)
 		return
