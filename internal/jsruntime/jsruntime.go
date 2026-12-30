@@ -1,6 +1,7 @@
-package runtime
+package jsruntime
 
 import (
+	"fmt"
 	"localize/internal/addon"
 	"os"
 
@@ -61,6 +62,24 @@ func (rt *JsRuntime) LoadAddon(addon *addon.Addon) error {
 
 	rt.addon = addonObject
 	rt.currentAddonId = addon.Id
+
+	return nil
+}
+
+func (rt *JsRuntime) GetAddonManifest(addonId string) error {
+	if addonId != rt.currentAddonId || rt.addon == nil {
+		return fmt.Errorf("addon not loaded")
+	}
+
+	manifestObject := rt.addon.GetPropertyStr("manifest")
+	defer manifestObject.Free()
+
+	manifestJson, err := manifestObject.JSONStringify()
+	if err != nil {
+		return err
+	}
+
+	fmt.Println(manifestJson)
 
 	return nil
 }
