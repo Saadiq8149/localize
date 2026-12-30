@@ -48,7 +48,7 @@ func (rt *JsRuntime) LoadAddon(addon *addon.Addon) error {
 	}
 
 	addonObject, err := rt.runtime.Eval(
-		addon.JsFile,
+		addon.Id+".js",
 		qjs.Code(string(code)),
 		qjs.TypeModule(),
 	)
@@ -66,9 +66,9 @@ func (rt *JsRuntime) LoadAddon(addon *addon.Addon) error {
 	return nil
 }
 
-func (rt *JsRuntime) GetAddonManifest(addonId string) error {
+func (rt *JsRuntime) GetAddonManifest(addonId string) (string, error) {
 	if addonId != rt.currentAddonId || rt.addon == nil {
-		return fmt.Errorf("addon not loaded")
+		return "", fmt.Errorf("addon not loaded")
 	}
 
 	manifestObject := rt.addon.GetPropertyStr("manifest")
@@ -76,10 +76,35 @@ func (rt *JsRuntime) GetAddonManifest(addonId string) error {
 
 	manifestJson, err := manifestObject.JSONStringify()
 	if err != nil {
-		return err
+		return "", err
+	}
+	return manifestJson, nil
+}
+
+func (rt *JsRuntime) GetAddonCatalog(addonId string, mediaType string, id string, extra string) (string, error) {
+	if addonId != rt.currentAddonId || rt.addon == nil {
+		return "", fmt.Errorf("addon not loaded")
 	}
 
-	fmt.Println(manifestJson)
+	catalog, err := rt.addon.Invoke("catalog", mediaType, id, extra)
+	if err != nil {
+		return "", err
+	}
+	defer catalog.Free()
 
-	return nil
+	if catalog.IsPromise() {
+		resolved, err := catalog.Await()
+		if err != nil {
+			return "", err
+		}
+		defer resolved.Free()
+
+		catalog = resolved
+	}
+
+	catalogJson, err := catalog.JSONStringify()
+	if err != nil {
+		return "", err
+	}
+	return catalogJson, nil
 }

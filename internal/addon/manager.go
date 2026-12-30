@@ -1,8 +1,6 @@
 package addon
 
 import (
-	"context"
-	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -46,12 +44,4 @@ func (a *AddonManager) GetAddon(id string) (*Addon, error) {
 		return nil, fmt.Errorf("invalid addon id")
 	}
 	return &addon, nil
-}
-
-func (a *AddonManager) CallAddon(ctx context.Context, id string, req Request) (json.RawMessage, error) {
-	addon, err := a.GetAddon(id)
-	if err != nil {
-		return nil, err
-	}
-	return addon.Call(ctx, req)
 }
