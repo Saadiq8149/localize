@@ -4,17 +4,40 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"os"
+	"path/filepath"
 )
 
 type AddonManager struct {
 	addons map[string]Addon
 }
 
-func NewAddonManager() AddonManager {
+func NewAddonManager() (*AddonManager, error) {
 	addons := make(map[string]Addon)
-	return AddonManager{
-		addons: addons,
+
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		return nil, err
 	}
+	addonsDir := filepath.Join(homeDir, ".localize", "addons")
+
+	os.MkdirAll(addonsDir, 0755)
+	entries, err := os.ReadDir(addonsDir)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, entry := range entries {
+		addonId := entry.Name()
+		addons[addonId] = Addon{
+			Id:     addonId,
+			JsFile: filepath.Join(addonsDir, addonId, "addon.js"),
+		}
+	}
+
+	return &AddonManager{
+		addons: addons,
+	}, nil
 }
 
 func (a *AddonManager) GetAddon(id string) (*Addon, error) {
@@ -23,15 +46,6 @@ func (a *AddonManager) GetAddon(id string) (*Addon, error) {
 		return nil, fmt.Errorf("invalid addon id")
 	}
 	return &addon, nil
-}
-
-func (a *AddonManager) RegisterAddon(id string, addon Addon) error {
-	_, exists := a.addons[id]
-	if !exists {
-		return fmt.Errorf("addon already exists")
-	}
-	a.addons[id] = addon
-	return nil
 }
 
 func (a *AddonManager) CallAddon(ctx context.Context, id string, req Request) (json.RawMessage, error) {

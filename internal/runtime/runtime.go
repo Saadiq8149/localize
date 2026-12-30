@@ -1,48 +1,66 @@
 package runtime
 
 import (
+	"localize/internal/addon"
+	"os"
+
 	"github.com/fastschema/qjs"
 )
 
 type JsRuntime struct {
-	// later maybe we can make it export addon1, addon2 and all instead so that we
-	// can have all values loaded at once for speed addon{id}
 	runtime        *qjs.Runtime
-	qjsLoadedValue *qjs.Value
+	addon          *qjs.Value
 	currentAddonId string
 }
 
-func NewJsRuntime() JsRuntime {
-	rt, _ := qjs.New(
-		qjs.Option{
-			DisableFilesystem: true,
-			MemoryLimit:       32 * 1024 * 1024,
-			MaxExecutionTime:  10_000,
-		},
-	)
-
-	return JsRuntime{
-		runtime: rt,
+func NewJsRuntime() (*JsRuntime, error) {
+	rt, err := qjs.New(qjs.Option{
+		DisableFilesystem: true,
+		MemoryLimit:       32 * 1024 * 1024,
+		MaxExecutionTime:  10_000,
+	})
+	if err != nil {
+		return nil, err
 	}
+
+	return &JsRuntime{
+		runtime: rt,
+	}, nil
 }
 
 func (rt *JsRuntime) Close() {
+	if rt.addon != nil {
+		rt.addon.Free()
+	}
+
 	rt.runtime.Close()
 }
 
-func (rt *JsRuntime) LoadAddon(addonId string) error {
-	// fetch addonJsFile actually later
-	if rt.currentAddonId == addonId {
+func (rt *JsRuntime) LoadAddon(addon *addon.Addon) error {
+	if rt.addon != nil && rt.currentAddonId == addon.Id {
 		return nil
 	}
 
-	addonJsFilePath := ""
-	addon, err := rt.runtime.Eval(addonJsFilePath, qjs.TypeModule())
+	code, err := os.ReadFile(addon.JsFile)
 	if err != nil {
 		return err
 	}
 
-	rt.qjsLoadedValue = addon
-	rt.currentAddonId = addonId
+	addonObject, err := rt.runtime.Eval(
+		addon.JsFile,
+		qjs.Code(string(code)),
+		qjs.TypeModule(),
+	)
+	if err != nil {
+		return err
+	}
+
+	if rt.addon != nil {
+		rt.addon.Free()
+	}
+
+	rt.addon = addonObject
+	rt.currentAddonId = addon.Id
+
 	return nil
 }

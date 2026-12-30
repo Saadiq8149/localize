@@ -43,19 +43,19 @@ func StartAddonServer() error {
 	mux.HandleFunc("/test", testHandler)
 
 	addStremioRoute(
-		"/{id}/manifest.json",
+		"/{addonId}/manifest",
 		mux, manifestHandler,
 	)
 	addStremioRoute(
-		"/{id}/catalog/{type}/{id}/{extra}.json",
+		"/{addonId}/catalog/{type}/{id}/{extra}",
 		mux, catalogHandler,
 	)
 	addStremioRoute(
-		"/{id}/meta/{type}/{id}.json",
+		"/{addonId}/meta/{type}/{id}",
 		mux, metaHandler,
 	)
 	addStremioRoute(
-		"/{id}/stream/{type}/{id}.json",
+		"/{addonId}/stream/{type}/{id}",
 		mux, streamHandler,
 	)
 

@@ -12,7 +12,8 @@ type Request struct {
 }
 
 type Addon struct {
-	id string
+	Id     string
+	JsFile string
 }
 
 func (a *Addon) Call(ctx context.Context, req Request) (json.RawMessage, error) {
