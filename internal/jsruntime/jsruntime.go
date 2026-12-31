@@ -19,7 +19,7 @@ func NewJsRuntime() (*JsRuntime, error) {
 	rt, err := qjs.New(qjs.Option{
 		DisableFilesystem: true,
 		MemoryLimit:       32 * 1024 * 1024,
-		MaxExecutionTime:  10_000,
+		MaxExecutionTime:  10_000, // 10 secs
 	})
 	if err != nil {
 		return nil, err
