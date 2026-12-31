@@ -1,15 +1,13 @@
-                <h2
-                    class="mb-4 mt-12 font-['Pixelify_Sans',monospace] text-3xl text-black"
-                >
-                    Getting started
-                </h2>
-                <p class="mb-5 max-w-xl text-neutral-600">
-                    Addons are stored in ~/.localize/addons, each containing a
-                    manifest.json and addon.js. Add the manifest URL to Stremio
-                    once Localize is running.
-                </p>
-                <pre is:raw
-                    class="overflow-x-auto border-4 border-black bg-white p-5 font-mono text-[13px] leading-7 text-black"
-                ><code><span class="text-red-700 font-bold">go run</span> main.go
+<h2 class="mb-4 mt-12 font-['Pixelify_Sans',monospace] text-3xl text-black">
+    Getting started
+</h2>
+<p class="mb-5 max-w-xl text-neutral-600">
+    Addons are stored in ~/.localize/addons, each containing a manifest.json and
+    addon.js. Add the manifest URL to Stremio once Localize is running.
+</p>
+<pre
+    is:raw
+    class="overflow-x-auto border-4 border-black bg-white p-5 font-mono text-[13px] leading-7 text-black"
+><code><span class="text-red-700 font-bold">go run</span> main.go
 <span class="text-red-700 font-bold">mkdir</span> -p ~/.localize/addons/example
 <span class="text-red-700 font-bold">curl</span> localhost:<span class="text-purple-700">8000</span>/example/manifest.json</code></pre>

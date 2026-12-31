@@ -1,15 +1,14 @@
-                <section
-                    id="html"
-                    class="mt-8 scroll-mt-4 border-4 border-green-600 bg-green-50"
-                >
-                    <h2
-                        class="px-5 py-2 font-mono text-sm font-bold text-black bg-green-200"
-                    >
-                        module: html
-                    </h2>
-                    <pre is:raw
-                        class="overflow-x-auto p-5 font-mono text-xs leading-6 text-black"
-                    ><code><span class="text-neutral-500">// Parse an HTML string</span>
+<section
+    id="html"
+    class="mt-8 scroll-mt-4 border-4 border-green-600 bg-green-50"
+>
+    <h2 class="px-5 py-2 font-mono text-sm font-bold text-black bg-green-200">
+        module: html
+    </h2>
+    <pre
+        is:raw
+        class="overflow-x-auto p-5 font-mono text-xs leading-6 text-black"
+    ><code><span class="text-neutral-500">// Parse an HTML string</span>
 html.<span class="text-orange-700">parse</span>(source) → {
     <span class="text-orange-700">select</span>(selector):    <span class="text-blue-700">Element</span>[],     <span class="text-neutral-500">// All matching descendants</span>
     <span class="text-orange-700">selectOne</span>(selector): <span class="text-blue-700">Element</span>|<span class="text-blue-700">null</span>,  <span class="text-neutral-500">// First match</span>
@@ -17,4 +16,4 @@ html.<span class="text-orange-700">parse</span>(source) → {
     <span class="text-orange-700">html</span>():              <span class="text-blue-700">string</span>,        <span class="text-neutral-500">// Inner HTML</span>
     <span class="text-orange-700">attr</span>(name):          <span class="text-blue-700">string</span>|<span class="text-blue-700">null</span>    <span class="text-neutral-500">// Attribute value</span>
 }  <span class="text-neutral-500">// this object is an Element</span></code></pre>
-                </section>
+</section>
