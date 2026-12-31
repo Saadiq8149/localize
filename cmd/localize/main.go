@@ -11,7 +11,7 @@ import (
 func main() {
 	// dev
 	if err := godotenv.Load(); err != nil {
-		panic("error loading .env")
+		panic("error loading .env " + err.Error())
 	}
 	// dev
 
@@ -28,6 +28,6 @@ func main() {
 
 	stremioServer := stremio.NewStremioServer(jsRuntime, addonManager)
 	if err := stremioServer.StartAddonServer(); err != nil {
-		panic("error starting server")
+		panic("error starting server " + err.Error())
 	}
 }

@@ -47,11 +47,11 @@ func (s *StremioServer) loadAddon(addonId string) error {
 func (s *StremioServer) StartAddonServer() error {
 	mux := http.NewServeMux()
 
-	mux.HandleFunc("/{addonId}/manifest", s.manifestHandler)
-	mux.HandleFunc("/{addonId}/catalog/{type}/{id}", s.catalogHandler)
-	mux.HandleFunc("/{addonId}/catalog/{type}/{id}/{extra}", s.catalogHandler)
-	mux.HandleFunc("/{addonId}/meta/{type}/{id}", s.metaHandler)
-	mux.HandleFunc("/{addonId}/stream/{type}/{id}", s.streamHandler)
+	mux.HandleFunc("GET /{addonId}/manifest", s.manifestHandler)
+	mux.HandleFunc("GET /{addonId}/catalog/{type}/{id}", s.catalogHandler)
+	mux.HandleFunc("GET /{addonId}/catalog/{type}/{id}/{extra}", s.catalogHandler)
+	mux.HandleFunc("GET /{addonId}/meta/{type}/{id}", s.metaHandler)
+	mux.HandleFunc("GET /{addonId}/stream/{type}/{id}", s.streamHandler)
 
 	port := cmp.Or(os.Getenv("PORT"), "8000")
 
