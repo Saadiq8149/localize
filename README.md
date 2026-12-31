@@ -67,8 +67,8 @@ const { http, html, url, crypto, log } = localize;
 
 ## Status
 
-Localize is in early development. The API may change, and runtime isolation is not yet hardened for untrusted addons.
+Localize is in early development and currently targets Linux.
+Support for other operating systems may be added in the future.
 
-## License
-
-Localize is licensed under the [MIT License](LICENSE).
+The API is subject to change, and runtime isolation is not yet
+hardened for untrusted addons.
