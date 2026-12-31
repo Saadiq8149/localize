@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "website/**"
+      - "website-astro/**"
       - ".github/workflows/pages.yml"
 
   workflow_dispatch:
@@ -25,11 +25,31 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: website-astro/package.json
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: website-astro/pnpm-lock.yaml
+
       - uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        working-directory: website-astro
+        run: pnpm install --frozen-lockfile
+
+      - name: Build website
+        working-directory: website-astro
+        env:
+          SITE_BASE: /localize
+        run: pnpm build
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: website
+          path: website-astro/dist
 
       - uses: actions/deploy-pages@v4
         id: deployment

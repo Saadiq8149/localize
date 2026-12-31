@@ -1,0 +1,44 @@
+                <section id="addon" class="mt-14 scroll-mt-4">
+                    <h2
+                        class="font-['Pixelify_Sans',monospace] font-bold text-black text-3xl"
+                    >
+                        Addons
+                    </h2>
+                    <div class="mt-3 text-sm leading-7">
+                        <p>Each addon is a folder with two files.</p>
+                        <pre is:raw
+                            class="my-4 overflow-x-auto border-4 border-black bg-white p-4 text-[13px] leading-6 text-black"
+                        ><code>~/.localize/addons/example/
+    manifest.json
+    addon.js</code></pre>
+                        <h3
+                            class="font-['Pixelify_Sans',monospace] font-bold text-black mt-8 text-xl"
+                        >
+                            manifest.json
+                        </h3>
+                        <p>Format and usage: TBD.</p>
+                        <h3
+                            class="font-['Pixelify_Sans',monospace] font-bold text-black mt-8 text-xl"
+                        >
+                            addon.js
+                        </h3>
+                        <p>
+                            Holds your handlers. It currently also exports the
+                            manifest object, with id, name, version, resources,
+                            types and catalogs. Built-in modules come from the
+                            global localize object.
+                        </p>
+                        <pre is:raw
+                            class="my-4 overflow-x-auto border-4 border-black bg-white p-4 text-[13px] leading-6 text-black"
+                        ><code><span class="text-red-700 font-bold">const</span> { http, html, url, crypto, log } = localize;</code></pre>
+                        <h3
+                            class="font-['Pixelify_Sans',monospace] font-bold text-black mt-8 text-xl"
+                        >
+                            Install
+                        </h3>
+                        <p>With the server running, add this URL to Stremio.</p>
+                        <pre is:raw
+                            class="my-4 overflow-x-auto border-4 border-black bg-white p-4 text-[13px] leading-6 text-black"
+                        ><code>http://localhost:<span class="text-purple-700">8000</span>/example/manifest.json</code></pre>
+                    </div>
+                </section>

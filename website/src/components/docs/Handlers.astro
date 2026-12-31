@@ -1,0 +1,19 @@
+                <section id="handlers" class="mt-14 scroll-mt-4">
+                    <h2
+                        class="font-['Pixelify_Sans',monospace] font-bold text-black text-3xl"
+                    >
+                        Handlers
+                    </h2>
+                    <div class="mt-3 text-sm leading-7">
+                        <p>
+                            Write one for each resource in your manifest. They
+                            can be synchronous or async. Catalog extras arrive
+                            as a string; decode them with url.parseQuery.
+                        </p>
+                        <pre is:raw
+                            class="my-4 overflow-x-auto border-4 border-black bg-white p-4 text-[13px] leading-6 text-black"
+                        ><code><span class="text-orange-700">catalog</span>(type, id, extra)  <span class="text-neutral-500">// { metas: [] }</span>
+<span class="text-orange-700">meta</span>(type, id)            <span class="text-neutral-500">// { meta: object | null }</span>
+<span class="text-orange-700">stream</span>(type, id)          <span class="text-neutral-500">// { streams: [] }</span></code></pre>
+                    </div>
+                </section>

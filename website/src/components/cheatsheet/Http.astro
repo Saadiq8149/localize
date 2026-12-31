@@ -1,0 +1,19 @@
+                <section
+                    id="http"
+                    class="mt-8 scroll-mt-4 border-4 border-red-600 bg-red-50"
+                >
+                    <h2
+                        class="px-5 py-2 font-mono text-sm font-bold text-black bg-red-200"
+                    >
+                        module: http
+                    </h2>
+                    <pre is:raw
+                        class="overflow-x-auto p-5 font-mono text-xs leading-6 text-black"
+                    ><code><span class="text-neutral-500">// Synchronous request. method defaults to GET</span>
+http.<span class="text-orange-700">request</span>(url, { method, headers, body }) → {
+    status:  <span class="text-blue-700">int</span>,     <span class="text-neutral-500">// Status code</span>
+    headers: <span class="text-blue-700">object</span>,  <span class="text-neutral-500">// Arrays of values</span>
+    body:    <span class="text-blue-700">string</span>,  <span class="text-neutral-500">// Response text, 4 MiB max</span>
+    url:     <span class="text-blue-700">string</span>   <span class="text-neutral-500">// Final URL after redirects</span>
+}</code></pre>
+                </section>

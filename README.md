@@ -105,12 +105,6 @@ const doc = html.parse(response.body);
 log(doc.selectOne("h1").text());
 ```
 
-## Documentation
-
-- [Website](https://saadiq8149.github.io/localize/)
-- [Documentation](https://saadiq8149.github.io/localize/docs.html)
-- [API Cheatsheet](https://saadiq8149.github.io/localize/cheatsheet.html)
-
 ## Status
 
 Localize is in early development and currently targets Linux.

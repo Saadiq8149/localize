@@ -1,0 +1,28 @@
+                <section
+                    id="url"
+                    class="mt-8 scroll-mt-4 border-4 border-yellow-600 bg-yellow-50"
+                >
+                    <h2
+                        class="px-5 py-2 font-mono text-sm font-bold text-black bg-yellow-200"
+                    >
+                        module: url
+                    </h2>
+                    <pre is:raw
+                        class="overflow-x-auto p-5 font-mono text-xs leading-6 text-black"
+                    ><code>url.<span class="text-orange-700">parse</span>(url) → {
+    scheme:   <span class="text-blue-700">string</span>,
+    host:     <span class="text-blue-700">string</span>,
+    hostname: <span class="text-blue-700">string</span>,
+    port:     <span class="text-blue-700">string</span>,
+    path:     <span class="text-blue-700">string</span>,
+    rawQuery: <span class="text-blue-700">string</span>,
+    fragment: <span class="text-blue-700">string</span>
+}
+
+<span class="text-neutral-500">// First value wins</span>
+url.<span class="text-orange-700">parseQuery</span>(query) → { [key]: <span class="text-blue-700">string</span> }
+
+url.<span class="text-orange-700">encodeQuery</span>(params) → <span class="text-blue-700">string</span>
+
+url.<span class="text-orange-700">resolve</span>(base, relative) → <span class="text-blue-700">string</span></code></pre>
+                </section>
