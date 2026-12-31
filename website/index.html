@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-[#f5f5f5] [color-scheme:light]">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Localize, a local JavaScript runtime for Stremio addons."
+        />
+        <title>Localize</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    </head>
+    <body
+        class="min-h-screen bg-[#f5f5f5] font-mono text-neutral-600 antialiased selection:bg-black selection:text-white"
+    >
+        <div class="mx-auto flex min-h-screen max-w-5xl flex-col px-6">
+            <header class="flex items-baseline justify-between py-8 text-sm">
+                <a
+                    href="index.html"
+                    class="font-['Pixelify_Sans',monospace] text-xl text-black"
+                    >Localize</a
+                >
+                <nav class="flex gap-6">
+                    <a
+                        href="docs.html"
+                        class="text-neutral-500 hover:text-black"
+                        >Docs</a
+                    ><a
+                        href="cheatsheet.html"
+                        class="text-neutral-500 hover:text-black"
+                        >Cheatsheet</a
+                    >
+                </nav>
+            </header>
+            <main class="flex-1">
+                <div class="grid items-center gap-10 py-16 md:grid-cols-2">
+                    <div class="min-w-0">
+                        <h1
+                            class="font-['Pixelify_Sans',monospace] text-5xl font-bold text-black sm:text-6xl"
+                        >
+                            Stremio addons,<br /><span class="text-neutral-600"
+                                >running locally.</span
+                            >
+                        </h1>
+                        <p class="mt-6 text-lg leading-8 text-neutral-700">
+                            Localize is a lightweight JavaScript runtime for
+                            Stremio addons, built with Go and QuickJS.
+                        </p>
+                        <p class="mt-8 flex flex-wrap items-center gap-6">
+                            <a
+                                class="border-4 border-black bg-white px-5 py-2 text-sm font-bold text-black hover:bg-black hover:text-white"
+                                href="docs.html#start"
+                                >Get started</a
+                            >
+                        </p>
+                    </div>
+                    <div
+                        class="flex aspect-square w-full max-w-xs flex-col justify-end justify-self-center border-8 border-black bg-white p-6 font-['Pixelify_Sans',monospace] font-bold text-black md:justify-self-end"
+                    >
+                        <p class="text-4xl">
+                            localize<span
+                                class="motion-safe:animate-pulse text-red-600"
+                                aria-hidden="true"
+                                >_</span
+                            >
+                        </p>
+                        <p class="mt-2 text-base text-neutral-600">
+                            Run Stremio addons locally.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid gap-8 py-8 sm:grid-cols-3">
+                    <div class="border-t-4 border-red-600 pt-4">
+                        <h2
+                            class="font-['Pixelify_Sans',monospace] text-xl text-black"
+                        >
+                            Local execution
+                        </h2>
+                        <p class="mt-2 text-sm leading-6 text-neutral-600">
+                            Run addons on your own device without a separately
+                            hosted addon server.
+                        </p>
+                    </div>
+                    <div class="border-t-4 border-green-600 pt-4">
+                        <h2
+                            class="font-['Pixelify_Sans',monospace] text-xl text-black"
+                        >
+                            Built-in API
+                        </h2>
+                        <p class="mt-2 text-sm leading-6 text-neutral-600">
+                            HTTP requests, HTML parsing, URL utilities,
+                            cryptography and logging.
+                        </p>
+                    </div>
+                    <div class="border-t-4 border-yellow-500 pt-4">
+                        <h2
+                            class="font-['Pixelify_Sans',monospace] text-xl text-black"
+                        >
+                            Plain JavaScript
+                        </h2>
+                        <p class="mt-2 text-sm leading-6 text-neutral-600">
+                            Implement catalog, meta and stream handlers without
+                            Node.js or an external SDK.
+                        </p>
+                    </div>
+                </div>
+                <h2
+                    class="mb-4 mt-12 font-['Pixelify_Sans',monospace] text-3xl text-black"
+                >
+                    Getting started
+                </h2>
+                <p class="mb-5 max-w-xl text-neutral-600">
+                    Addons are stored in ~/.localize/addons, each containing a
+                    manifest.json and addon.js. Add the manifest URL to Stremio
+                    once Localize is running.
+                </p>
+                <pre
+                    class="overflow-x-auto border-4 border-black bg-white p-5 font-mono text-[13px] leading-7 text-black"
+                ><code><span class="text-red-700 font-bold">go run</span> main.go
+<span class="text-red-700 font-bold">mkdir</span> -p ~/.localize/addons/example
+<span class="text-red-700 font-bold">curl</span> localhost:<span class="text-purple-700">8000</span>/example/manifest.json</code></pre>
+            </main>
+            <footer
+                class="mt-24 flex flex-wrap items-center justify-between gap-6 border-t-4 border-black py-8 text-sm"
+            >
+                <div>
+                    <p
+                        class="font-['Pixelify_Sans',monospace] text-2xl font-bold text-black"
+                    >
+                        Localize
+                    </p>
+                    <p class="mt-1 text-neutral-500">
+                        Early development. Linux for now, other systems may
+                        follow.
+                    </p>
+                </div>
+                <nav
+                    class="flex gap-3 font-bold text-black"
+                    aria-label="Footer"
+                >
+                    <a
+                        class="border-4 border-black bg-white px-4 py-2 hover:bg-black hover:text-white"
+                        href="docs.html"
+                        >Docs</a
+                    ><a
+                        class="border-4 border-black bg-white px-4 py-2 hover:bg-black hover:text-white"
+                        href="cheatsheet.html"
+                        >Cheatsheet</a
+                    >
+                </nav>
+            </footer>
+        </div>
+    </body>
+</html>
