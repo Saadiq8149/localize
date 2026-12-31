@@ -105,6 +105,33 @@ const doc = html.parse(response.body);
 log(doc.selectOne("h1").text());
 ```
 
+## Roadmap
+
+<details>
+<summary>View development TODO</summary>
+
+- [ ] Localize CLI for developers
+  - [ ] Client-side addon verification
+  - [ ] Verify that `manifest.json` and `addon.js` exist
+  - [ ] Validate manifest format and addon exports
+  - [ ] Generate and store a unique addon publishing key
+
+- [ ] Registry server with SQLite
+  - [ ] Set up SQLite database schema
+  - [ ] Store addon manifests in SQLite
+  - [ ] Implement addon listing and fetching
+  - [ ] Automatically publish addon code to the `localize-addons` repository
+  - [ ] Support addon deletion and updates using publishing keys
+
+- [ ] Localize web UI for users
+  - [ ] Build a clean addon marketplace UI
+  - [ ] Implement Stremio account login
+  - [ ] Support one-click Stremio addon installation
+  - [ ] Support downloading and removing addons
+  - [ ] Support addon updates
+
+</details>
+
 ## Status
 
 Localize is in early development and currently targets Linux.
