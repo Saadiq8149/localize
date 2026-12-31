@@ -4,15 +4,11 @@
 
 Localize is a lightweight, local runtime for JavaScript-based Stremio addons, built with Go and QuickJS.
 
-It allows addons to run directly on your device without requiring a separately hosted addon server or Node.js.
-
 ## Features
 
 - Local JavaScript addon execution.
 - Built-in HTTP, HTML, URL, cryptography and logging APIs.
-- Synchronous and asynchronous resource handlers.
 - Configurable memory and execution limits.
-- No external JavaScript SDK required.
 
 ## Getting Started
 
