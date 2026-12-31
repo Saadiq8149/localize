@@ -1,4 +1,4 @@
-<img src="website/logo.png" alt="Localize" width="180">
+<img src="website/public/logo.png" alt="Localize" width="180">
 
 # Localize
 
