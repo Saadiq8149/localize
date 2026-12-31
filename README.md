@@ -1,32 +1,10 @@
-<p align="center">
-  <img src="website/logo.png" alt="Localize" width="180">
-</p>
+<img src="website/logo.png" alt="Localize" width="180">
 
-<h1 align="center">Localize</h1>
+# Localize
 
-<p align="center">
-  A local JavaScript runtime for Stremio addons.
-</p>
+Localize is a lightweight, local runtime for JavaScript-based Stremio addons, built with Go and QuickJS.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/platform-Linux-black?style=flat-square" alt="Linux">
-  <img src="https://img.shields.io/badge/built_with-Go-00ADD8?style=flat-square" alt="Go">
-  <img src="https://img.shields.io/badge/runtime-QuickJS-F7DF1E?style=flat-square" alt="QuickJS">
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT">
-</p>
-
-<p align="center">
-  <a href="website/docs.html">Documentation</a> ·
-  <a href="website/cheatsheet.html">API Cheatsheet</a>
-</p>
-
-## Overview
-
-Localize is a lightweight runtime for running JavaScript-based
-Stremio addons directly on your device.
-
-Built with Go and QuickJS, it eliminates the need for a separately
-hosted addon server or a Node.js runtime.
+It allows addons to run directly on your device without requiring a separately hosted addon server or Node.js.
 
 ## Features
 
@@ -40,21 +18,19 @@ hosted addon server or a Node.js runtime.
 
 Run Localize from the project directory:
 
-```sh
+```bash
 go run main.go
 ```
 
 The default port is `8000`. To use a different port:
 
-```sh
+```bash
 PORT=8767 go run main.go
 ```
 
 ## Creating an Addon
 
 Addons are stored in `~/.localize/addons/`.
-
-An addon directory has the following structure:
 
 ```text
 ~/.localize/addons/
@@ -133,16 +109,18 @@ const doc = html.parse(response.body);
 log(doc.selectOne("h1").text());
 ```
 
-See the [API Cheatsheet](website/cheatsheet.html) for the complete
-function reference.
+## Documentation
+
+- [Website](https://saadiq8149.github.io/localize/)
+- [Documentation](https://saadiq8149.github.io/localize/docs.html)
+- [API Cheatsheet](https://saadiq8149.github.io/localize/cheatsheet.html)
 
 ## Status
 
 Localize is in early development and currently targets Linux.
 Support for other operating systems may be added in the future.
 
-The API is subject to change, and runtime isolation is not yet
-hardened for untrusted addons.
+The API is subject to change, and runtime isolation is not yet hardened for untrusted addons.
 
 ## License
 
