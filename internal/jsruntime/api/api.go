@@ -7,8 +7,9 @@ func LoadApi(rt *qjs.Runtime) {
 
 	localize := ctx.NewObject()
 
+	localize.SetPropertyStr("http", http_module(ctx))
 	localize.SetPropertyStr("url", url_module(ctx))
-	localize.SetPropertyStr("http_request", ctx.Function(http_request))
+	localize.SetPropertyStr("crypto", crypto_module(ctx))
 	localize.SetPropertyStr("log", ctx.Function(log))
 
 	ctx.Global().SetPropertyStr("localize", localize)

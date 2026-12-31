@@ -30,7 +30,7 @@ type JsHttpResponse struct {
 	URL     string      `json:"url"`
 }
 
-func http_request(this *qjs.This) (*qjs.Value, error) {
+func request(this *qjs.This) (*qjs.Value, error) {
 	args := this.Args()
 
 	if len(args) < 1 || !args[0].IsString() {
@@ -101,4 +101,12 @@ func http_request(this *qjs.This) (*qjs.Value, error) {
 	}
 
 	return this.Context().ParseJSON(string(data)), nil
+}
+
+func http_module(ctx *qjs.Context) *qjs.Value {
+	module := ctx.NewObject()
+
+	module.SetPropertyStr("request", ctx.Function(request))
+
+	return module
 }
