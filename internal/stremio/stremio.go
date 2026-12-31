@@ -2,7 +2,6 @@ package stremio
 
 import (
 	"cmp"
-	"fmt"
 	"localize/internal/addon"
 	"localize/internal/jsruntime"
 	"net/http"
@@ -55,7 +54,6 @@ func (s *StremioServer) StartAddonServer() error {
 	mux.HandleFunc("/{addonId}/stream/{type}/{id}", s.streamHandler)
 
 	port := cmp.Or(os.Getenv("PORT"), "8000")
-	fmt.Println("starting server on :" + port)
 
 	if err := http.ListenAndServe("127.0.0.1:"+port, stremioMiddleware(mux)); err != nil {
 		return err

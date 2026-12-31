@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"localize/internal/addon"
 	"localize/internal/jsruntime"
 	"localize/internal/stremio"
@@ -25,15 +24,6 @@ func main() {
 	addonManager, err := addon.NewAddonManager()
 	if err != nil {
 		panic(err)
-	}
-
-	testAddon, err := addonManager.GetAddon("test")
-	if err == nil {
-		jsRuntime.LoadAddon(testAddon)
-		manifest, err := jsRuntime.GetAddonManifest(testAddon.Id)
-		if err == nil {
-			fmt.Println(manifest)
-		}
 	}
 
 	stremioServer := stremio.NewStremioServer(jsRuntime, addonManager)

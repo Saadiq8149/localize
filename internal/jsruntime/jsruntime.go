@@ -3,6 +3,7 @@ package jsruntime
 import (
 	"fmt"
 	"localize/internal/addon"
+	"localize/internal/jsruntime/api"
 	"os"
 
 	"github.com/fastschema/qjs"
@@ -23,6 +24,8 @@ func NewJsRuntime() (*JsRuntime, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	api.LoadApi(rt)
 
 	return &JsRuntime{
 		runtime: rt,
