@@ -10,20 +10,6 @@ Localize is a lightweight, local runtime for JavaScript-based Stremio addons, bu
 - Built-in HTTP, HTML, URL, cryptography and logging APIs.
 - Configurable memory and execution limits.
 
-## Getting Started
-
-Run Localize from the project directory:
-
-```bash
-go run main.go
-```
-
-The default port is `8000`. To use a different port:
-
-```bash
-PORT=8767 go run main.go
-```
-
 ## Creating an Addon
 
 Addons are stored in `~/.localize/addons/`.
@@ -60,14 +46,6 @@ export default {
   manifest,
   stream,
 };
-```
-
-### Installing in Stremio
-
-With Localize running, install the addon using:
-
-```text
-http://localhost:8000/example/manifest.json
 ```
 
 ## Addon Interface
