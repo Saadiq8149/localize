@@ -1,7 +1,7 @@
 package main
 
 import (
-	"localize/internal/api"
+	"localize/internal/registry"
 
 	"github.com/joho/godotenv"
 )
@@ -13,7 +13,7 @@ func main() {
 	}
 	// dev
 
-	registryServer := api.NewRegistryServer()
+	registryServer := registry.NewRegistryServer()
 	if err := registryServer.Start(); err != nil {
 		panic("error starting server " + err.Error())
 	}
