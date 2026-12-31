@@ -6,6 +6,11 @@ import (
 	"path/filepath"
 )
 
+type Addon struct {
+	Id     string
+	JsFile string
+}
+
 type AddonManager struct {
 	addons map[string]Addon
 }
